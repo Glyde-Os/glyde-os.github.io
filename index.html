@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyde OS</title>
+<meta name="description" content="Glyde OS is a light Linux desktop built like a car's cockpit: its own compositor, one dash, and AXEL, a co-driver who lives in it.">
+<meta property="og:title" content="Glyde OS — drive your desktop">
+<meta property="og:description" content="A light Linux desktop built like a cockpit, with its own compositor and the AI co-driver AXEL.">
+<meta property="og:image" content="media/road-night.jpg">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="artifact-thumbnail" href="media/road-night.jpg">
+<style>
+/* VOICE: a confident, quiet product page; short sentences, like a car's manual written by someone who loves driving.
+   IDEA: the page is the cockpit. The hero is the windshield (Glyde's own road film), the dash sits under it.
+   PICTURE: the real login road film, then a life-size drawing of the dash with its parts named.
+   COLOUR and TYPE: Glyde's own: dark glass, one red accent, amber only for messages. Orbitron for labels, system sans for reading.
+   LAYOUT: full-bleed windshield, dash band, then features as instrument panels; one palette in both themes (a night subject). */
+@font-face{font-family:Orbitron;src:url(fonts/orbitron-medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Orbitron;src:url(fonts/orbitron-bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#060607;--glass:#0f0f12;--glass2:#15151a;--line:#23232a;--red:#ff2a1f;--red-dim:#3a0a08;--amber:#ffa01a;
+  --ink:#e8e4e0;--dim:#a39b94;--faint:#5a544e;--ui:"Inter","Noto Sans","Segoe UI",system-ui,sans-serif;--brand:Orbitron,var(--ui)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--ui);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--brand);font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:18px;font-weight:500;letter-spacing:.02em}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--dim);font-size:19px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+
+/* top: the rear-view strip */
+nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);
+  background:linear-gradient(#060607e6,#06060700);backdrop-filter:blur(6px)}
+nav .home{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px var(--brand);letter-spacing:.08em}
+nav .home img{width:30px;height:30px}
+nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--dim);font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover{color:var(--ink);background:#ffffff0d}
+nav .gh{color:var(--ink)!important;border:1px solid var(--line)}
+
+/* the windshield */
+.shield{position:relative;min-height:min(100svh,980px);display:grid;align-content:end;overflow:hidden;isolation:isolate}
+.shield video,.shield .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.shield::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 50% 42%,#0000 30%,#060607b0 85%),linear-gradient(#0000 55%,#060607 100%)}
+.hero{padding:0 max(5vw,18px) clamp(24px,5vh,56px);text-align:center}
+.hero .mark{width:clamp(72px,9vw,104px);filter:drop-shadow(0 0 40px #ff2a1f55)}
+.hero h1{font-size:clamp(46px,9vw,112px);letter-spacing:.14em;margin:14px 0 6px;padding-left:.14em}
+.hero .tag{font:500 clamp(15px,2vw,20px) var(--brand);color:var(--dim);letter-spacing:.08em;margin:0 auto 26px;max-width:none}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:24px;text-decoration:none;font-weight:600;
+  border:1px solid var(--line);background:#0f0f12cc;backdrop-filter:blur(8px)}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 28px #ff2a1f55}
+.btn:hover{filter:brightness(1.12)}
+
+/* the dash, drawn as it is */
+.dash{position:relative;margin:0 auto;max-width:1240px;background:var(--glass);border:1px solid var(--line);border-radius:14px;
+  display:flex;align-items:center;gap:14px;padding:12px 14px;font-size:14px;overflow:hidden}
+.dash .light{position:absolute;left:0;right:0;top:0;height:2px;background:#1a0605;overflow:hidden}
+.dash .light::after{content:"";position:absolute;top:0;height:2px;width:18%;background:linear-gradient(90deg,#0000,var(--red),#0000);
+  box-shadow:0 0 12px var(--red);animation:sweep 3.6s ease-in-out infinite alternate}
+@keyframes sweep{from{left:-18%}to{left:100%}}
+.gears{display:flex;gap:4px}
+.gear{padding:6px 10px;border-radius:8px;color:var(--dim);white-space:nowrap}
+.gear b{font:700 12px var(--brand);color:var(--faint);margin-right:6px}
+.gear.on{color:var(--ink);background:var(--glass2);box-shadow:inset 0 -2px 0 var(--red)}
+.gear.on b{color:var(--red)}
+.drive{flex:1;display:flex;align-items:center;gap:10px;height:36px;padding:0 16px;border-radius:18px;background:#09090b;
+  border:1px solid var(--line);color:var(--faint);white-space:nowrap;overflow:hidden}
+.drive i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);flex:none}
+.drive span{overflow:hidden;text-overflow:ellipsis}
+.inst{display:flex;gap:14px;font:500 12px var(--brand);color:var(--dim);white-space:nowrap}
+.inst em{font-style:normal;color:var(--ink)}
+.dashwrap{padding:0 max(5vw,18px)}
+.parts{max-width:1240px;margin:14px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:14px;color:var(--dim)}
+.parts div{border-top:1px solid var(--line);padding-top:10px}
+.parts b{display:block;font:500 13px var(--brand);color:var(--ink);margin-bottom:2px}
+
+/* sections */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:40px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel h3{margin-bottom:8px}
+.panel p{color:var(--dim);margin:0;font-size:16px}
+.panel kbd,.keys kbd{font:500 12px var(--brand);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:var(--glass2);color:var(--ink);white-space:nowrap}
+figure{margin:0}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000a;aspect-ratio:16/9;background:#0b0b0d}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+figcaption{font-size:14px;color:var(--faint);margin-top:10px}
+
+/* AXEL */
+.axel{background:radial-gradient(ellipse at 20% 50%,#ff2a1f14,#0000 60%)}
+.talk{display:grid;gap:10px;font-size:15px}
+.talk .me,.talk .ax{padding:12px 16px;border-radius:14px;max-width:88%}
+.talk .me{justify-self:end;background:var(--glass2);border:1px solid var(--line)}
+.talk .ax{background:#140707;border:1px solid var(--red-dim)}
+.talk .ax b{font:700 11px var(--brand);color:var(--red);display:block;margin-bottom:2px;letter-spacing:.1em}
+.talk .msg{background:#1a1003;border:1px solid #4a2d05;color:#ffcf86}
+.talk .msg b{color:var(--amber)}
+
+/* gauges for the weight goals */
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.gauge{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:22px}
+.gauge .n{font:700 clamp(30px,4vw,44px) var(--brand);color:var(--ink);white-space:nowrap}
+.gauge .n small{font-size:.45em;color:var(--dim);margin-left:4px}
+.gauge .bar{height:4px;border-radius:2px;background:#1e1e24;margin:14px 0 10px;overflow:hidden}
+.gauge .bar i{display:block;height:100%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.gauge p{color:var(--dim);font-size:15px;margin:0}
+.note{font-size:14px;color:var(--faint);margin-top:14px}
+
+/* keys */
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 28px;margin-top:30px}
+.keys div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:16px}
+
+/* road map */
+.road{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:0}
+.road li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding-bottom:22px;position:relative}
+.road li::before{content:"";width:12px;height:12px;border-radius:50%;margin:7px 0 0 8px;background:var(--faint)}
+.road li::after{content:"";position:absolute;left:13px;top:24px;bottom:0;width:2px;background:var(--line)}
+.road li:last-child::after{display:none}
+.road li.done::before{background:var(--red);box-shadow:0 0 10px var(--red)}
+.road li.now::before{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.road b{font:500 15px var(--brand);display:block}
+.road span{color:var(--dim);font-size:16px}
+
+footer{border-top:1px solid var(--line);padding:36px max(5vw,18px);color:var(--faint);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer p{margin:0}
+
+@media(max-width:900px){.split{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.gauges{grid-template-columns:1fr}
+  .inst .x{display:none}}
+@media(max-width:600px){nav .links a:not(.gh){display:none}.gears .gear:nth-child(n+3){display:none}.inst{display:none}.dash{gap:8px}
+  .hero h1{letter-spacing:.08em;padding-left:.08em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dash .light::after{animation:none;left:41%}.shield video{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="home" href="#top"><img src="favicon.svg" alt="">GLYDE</a>
+  <div class="links">
+    <a href="#cockpit">Cockpit</a>
+    <a href="#axel">AXEL</a>
+    <a href="#road">Living Road</a>
+    <a href="#light">Light</a>
+    <a href="#status">Status</a>
+    <a class="gh" href="https://github.com/Nightdrive-Os">GitHub</a>
+  </div>
+</nav>
+
+<header class="shield" id="top">
+  <img class="poster" src="media/road-night.jpg" alt="">
+  <video src="media/road.mp4" poster="media/road-night.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hero">
+    <img class="mark" src="media/mark.svg" alt="Glyde logo: a road running to a red sun on the horizon">
+    <h1>GLYDE</h1>
+    <p class="tag">Drive your desktop.</p>
+    <div class="cta">
+      <a class="btn go" href="#status">Follow the build</a>
+      <a class="btn" href="#cockpit">See the cockpit</a>
+    </div>
+  </div>
+  <div class="dashwrap" aria-label="Glyde's dash, as drawn on screen">
+    <div class="dash">
+      <div class="light"></div>
+      <div class="gears"><span class="gear on"><b>1</b>Firefox</span><span class="gear"><b>2</b>Files</span><span class="gear"><b>3</b>Music</span><span class="gear">+</span></div>
+      <div class="drive"><i></i><span>Where to? Apps, files, 2*21, or ask AXEL…</span></div>
+      <div class="inst"><span class="x">VOL <em>62</em></span><span class="x">NET <em>↓4.1</em></span><span>CPU <em>7%</em></span><span>BAT <em>81</em></span><span><em>14:32</em></span></div>
+    </div>
+  </div>
+  <div class="dashwrap">
+    <div class="parts">
+      <div><b>Gears</b>Your apps by name. Click one to shift.</div>
+      <div><b>The light</b>Sweeps when you shift, glows when listening.</div>
+      <div><b>Drive line</b>One field for apps, math, files and AXEL.</div>
+      <div><b>Instruments</b>Sound, network, battery, time.</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="cockpit">
+  <div class="wrap">
+    <h2>A cockpit, not a desk.</h2>
+    <p class="lead">Glyde runs on its own compositor, Glyde Desktop, written in Rust on Smithay. There's no top bar, no tray and no pile of overlapping windows. The app you're driving fills the windshield, and everything else speaks through one dash.</p>
+    <div class="panels">
+      <div class="panel"><h3>The windshield</h3><p>Each app edge to edge, with soft corners. No title bars and nothing to drag around.</p></div>
+      <div class="panel"><h3>Gears by name</h3><p>Open apps sit on the dash as <em>1 Firefox, 2 Files, 3 Music</em>. The lit gear wears a red line.</p></div>
+      <div class="panel"><h3>The drive line</h3><p>Press <kbd>Super</kbd> <kbd>Space</kbd> and type: an app, a file, <em>2*21</em>, or a question for AXEL. Messages arrive in the same line in amber, then fade away.</p></div>
+      <div class="panel"><h3>Mirrors on demand</h3><p>Hover a gear to see it live above the dash. Hold <kbd>Super</kbd> and an arrow key, and every app becomes a large live card.</p></div>
+      <div class="panel"><h3>Passenger seat</h3><p><kbd>Super</kbd> <kbd>P</kbd> seats the next app beside you. Two apps side by side, and the keyboard follows your click.</p></div>
+      <div class="panel"><h3>Everything a desktop needs</h3><p>Wi-Fi, Bluetooth, sound, a second screen, a touchscreen, notifications, screen lock and updates, all from the dash.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band axel" id="axel">
+  <div class="wrap split">
+    <div>
+      <h2>Meet AXEL, your co-driver.</h2>
+      <p class="lead">AXEL is part of the desktop from day one, not an app you have to find. Ask in the drive line and the answer comes back in the same place, with no window popping up.</p>
+      <p style="color:var(--dim)">AXEL runs as a separate process, so you can switch it off on a slow machine. Its mind is Claude Code, so you sign in with your own Claude plan. Speech and listening (Piper and whisper.cpp) run on your own computer.</p>
+    </div>
+    <div class="talk" aria-label="An example of the drive line">
+      <div class="me">ask axel: what's using all my memory?</div>
+      <div class="ax"><b>AXEL</b>Firefox, at 1.4 GB across 9 tabs. Everything else is under 200 MB.</div>
+      <div class="me">2*21</div>
+      <div class="ax"><b>DRIVE LINE</b>42</div>
+      <div class="msg ax"><b>MESSAGE</b>Download finished: holiday-photos.zip</div>
+      <p class="note" style="margin:0">An example of how it reads, not a recorded session.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="road">
+  <div class="wrap split">
+    <figure>
+      <div class="shot"><img src="media/road-dusk.jpg" alt="The Living Road at dusk: a road to the hills, a low moon, a city on the horizon" loading="lazy"></div>
+      <figcaption>The Living Road at dusk, drawn live by Glyde.</figcaption>
+    </figure>
+    <div>
+      <h2>The wallpaper is a road.</h2>
+      <p class="lead">The Living Road is drawn by Glyde, live, and it reads your computer.</p>
+      <p style="color:var(--dim)">The sky follows the hour. Your speed is the CPU. The far city glows brighter as a download runs. A new message overtakes you as a passing car, and music lights up the road.</p>
+      <p style="color:var(--dim)">It only moves while you can see it. It drops to 30 frames on battery and stops when an app covers it. Glyde starts the engine at login and switches it off when you lock the screen. Every effect has an off switch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="light" style="background:var(--glass)">
+  <div class="wrap">
+    <h2>Light enough for an old PC.</h2>
+    <p class="lead">Drawing the shell inside the compositor means one process instead of many. These are the goals Glyde is built against.</p>
+    <div class="gauges">
+      <div class="gauge"><div class="n">&lt;60<small>MB</small></div><div class="bar"><i style="width:20%"></i></div><p>Compositor and dash, sitting idle, at close to 0% CPU.</p></div>
+      <div class="gauge"><div class="n">&lt;300<small>MB</small></div><div class="bar"><i style="width:45%"></i></div><p>The whole desktop with no apps open, before AXEL.</p></div>
+      <div class="gauge"><div class="n">4<small>GB</small></div><div class="bar"><i style="width:100%"></i></div><p>The reference machine: a 10-year-old dual core with Intel HD graphics.</p></div>
+    </div>
+    <p class="note">These are design targets, not final benchmarks. Without shader support, Glyde draws a still horizon instead of the road.</p>
+  </div>
+</section>
+
+<section class="band" id="keys">
+  <div class="wrap">
+    <h2>Keys worth knowing.</h2>
+    <div class="keys">
+      <div>Drive line <kbd>Super Space</kbd></div>
+      <div>Passenger seat <kbd>Super P</kbd></div>
+      <div>All apps as cards <kbd>Super ←→</kbd></div>
+      <div>Open road <kbd>Super H</kbd></div>
+      <div>Ask Claude <kbd>Super C</kbd></div>
+      <div>Settings <kbd>Super ,</kbd></div>
+      <div>Wi-Fi <kbd>Super N</kbd></div>
+      <div>Full screen <kbd>Super F</kbd></div>
+      <div>All shortcuts <kbd>Super K</kbd></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="status" style="background:var(--glass)">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Where Glyde is on the road.</h2>
+      <p class="lead">Glyde is in early development, built on Arch Linux and used every day on its maker's own laptop. There's no download yet. The installer is the next big stop.</p>
+      <div class="cta" style="justify-content:flex-start;margin-top:24px">
+        <a class="btn go" href="https://github.com/Nightdrive-Os">Follow on GitHub</a>
+      </div>
+    </div>
+    <ol class="road">
+      <li class="done"><div><b>Cockpit</b><span>Own compositor, dash, gears, drive line, mirrors, passenger seat.</span></div></li>
+      <li class="done"><div><b>Dash and settings</b><span>Sound, network, notifications, wallpapers, accent colours.</span></div></li>
+      <li class="done"><div><b>Living Road and AXEL</b><span>The live wallpaper, the start-up, AXEL in the drive line.</span></div></li>
+      <li class="done"><div><b>Real-world desktop</b><span>Wi-Fi, Bluetooth, touch, a second screen, lock, updates, login and boot screens.</span></div></li>
+      <li class="now"><div><b>Installer</b><span>So anyone can install Glyde and use it for a day.</span></div></li>
+      <li><div><b>Public release</b><span>Free and open, on GitHub.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="font-family:var(--brand);color:var(--dim)">GLYDE OS</strong> · A light Linux desktop built like a cockpit.</p>
+    <p>Everything shown here is drawn by Glyde itself. Orbitron font under the SIL Open Font License.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const v = document.querySelector('.shield video');
+  if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+}
+</script>
+</body>
+</html>
