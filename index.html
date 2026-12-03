@@ -7,7 +7,7 @@
 <meta name="description" content="Glyde OS is a light Linux desktop built like a car's cockpit: its own compositor, one dash, and AXEL, a co-driver who lives in it.">
 <meta property="og:title" content="Glyde OS — drive your desktop">
 <meta property="og:description" content="A light Linux desktop built like a cockpit, with its own compositor and the AI co-driver AXEL.">
-<meta property="og:image" content="media/road-night.jpg">
+<meta property="og:image" content="media/road-new-night.jpg">
 <meta name="theme-color" content="#060607">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
@@ -148,13 +148,15 @@ footer p{margin:0}
 .bpage{position:relative;aspect-ratio:16/9;background:url(media/road-night.jpg) center/cover}
 .bpage::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#060607d0)}
 .bpage b{position:absolute;left:0;right:0;bottom:16%;z-index:1;text-align:center;font:700 clamp(22px,4vw,40px) var(--brand);letter-spacing:.14em;padding-left:.14em}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.trio .shot{box-shadow:0 14px 40px #0008}
 .shield-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .shield-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;color:var(--dim);font-size:16px}
 .shield-list li::before{content:"";width:8px;height:8px;border-radius:50%;margin:9px 0 0 4px;background:var(--red);box-shadow:0 0 8px var(--red)}
 
 @media(max-width:900px){.split{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.gauges{grid-template-columns:1fr}
   .inst .x{display:none}}
-@media(max-width:600px){nav .links a:not(.gh){display:none}.gears .gear:nth-child(n+3){display:none}.inst{display:none}.dash{gap:8px}
+@media(max-width:600px){.trio{grid-template-columns:1fr}nav .links a:not(.gh){display:none}.gears .gear:nth-child(n+3){display:none}.inst{display:none}.dash{gap:8px}
   .hero h1{letter-spacing:.08em;padding-left:.08em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dash .light::after{animation:none;left:41%}.shield video{display:none}}
 </style>
@@ -167,6 +169,7 @@ footer p{margin:0}
     <a href="#cockpit">Cockpit</a>
     <a href="#axel">AXEL</a>
     <a href="#road">Living Road</a>
+    <a href="#files">Files</a>
     <a href="#browser">Browser</a>
     <a href="#light">Light</a>
     <a href="#status">Status</a>
@@ -238,16 +241,41 @@ footer p{margin:0}
 </section>
 
 <section class="band" id="road">
-  <div class="wrap split">
-    <figure>
-      <div class="shot"><img src="media/road-dusk.jpg" alt="The Living Road at dusk: a road to the hills, a low moon, a city on the horizon" loading="lazy"></div>
-      <figcaption>The Living Road at dusk, drawn live by Glyde.</figcaption>
+  <div class="wrap">
+    <div class="split">
+      <figure>
+        <div class="shot"><img src="media/road-new-night.jpg" alt="The Living Road at night: palms, a neon city on the horizon, a car ahead with red tail lights, and Glyde's dashboard of live gauges and graphs" loading="lazy"></div>
+        <figcaption>The Living Road at night, drawn live by Glyde. The dashboard's gauges and graphs are your computer's real readings.</figcaption>
+      </figure>
+      <div>
+        <h2>The wallpaper is a road.</h2>
+        <p class="lead">The Living Road is drawn by Glyde, live, and it reads your computer.</p>
+        <p style="color:var(--dim)">Palms pass by, a neon city waits on the horizon, wind turbines turn in the hills and a car drives ahead of you. Your speed is the CPU. The city glows brighter as a download runs, a new message overtakes you as a passing car, and music lights up the roadside.</p>
+        <p style="color:var(--dim)">The dashboard is one wide live display: a clock, CPU and battery rings, and graphs of your processor, network and memory, with what's playing.</p>
+        <p style="color:var(--dim)">It only moves while you can see it, and stops when an app covers it. Glyde starts the engine at login and switches it off when you lock the screen. Every effect has an off switch.</p>
+      </div>
+    </div>
+    <div class="trio">
+      <figure><div class="shot"><img src="media/road-day.jpg" alt="The Living Road by day: blue sky, a bright sun, green fields" loading="lazy"></div><figcaption>The sky follows the hour: midday…</figcaption></figure>
+      <figure><div class="shot"><img src="media/road-eve.jpg" alt="The Living Road at sunset, a pink and violet sky over the city" loading="lazy"></div><figcaption>…sunset…</figcaption></figure>
+      <figure><div class="shot"><img src="media/road-rain.jpg" alt="The Living Road in rain at night, with the wiper sweeping the windscreen" loading="lazy"></div><figcaption>…and the real weather outside. Name your town and rain, snow or fog comes along.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="files" style="background:var(--glass)">
+  <div class="wrap">
+    <h2>Glyde Files: your folders, and this PC at a glance.</h2>
+    <p class="lead">Glyde has its own file manager, drawn in the same dark glass and your accent colour.</p>
+    <figure style="margin-top:32px">
+      <div class="shot" style="aspect-ratio:16/10"><img src="media/files.jpg" alt="Glyde Files: on the left the PC's processor, memory, graphics and drive meters; on the right folders and pictures drawn in Glyde's style" loading="lazy"></div>
+      <figcaption>A real screenshot of Glyde Files, opened on a demo folder, in a test machine.</figcaption>
     </figure>
-    <div>
-      <h2>The wallpaper is a road.</h2>
-      <p class="lead">The Living Road is drawn by Glyde, live, and it reads your computer.</p>
-      <p style="color:var(--dim)">The sky follows the hour. Your speed is the CPU. The far city glows brighter as a download runs. A new message overtakes you as a passing car, and music lights up the road.</p>
-      <p style="color:var(--dim)">It only moves while you can see it. It drops to 30 frames on battery and stops when an app covers it. Glyde starts the engine at login and switches it off when you lock the screen. Every effect has an off switch.</p>
+    <div class="panels">
+      <div class="panel"><h3>This PC at a glance</h3><p>Processor, memory, graphics, how long it's been on, and every drive with a meter of how full it is, lit like the dash's own meters.</p></div>
+      <div class="panel"><h3>Folders drawn by Glyde</h3><p>Glass folders with an edge of light, file cards marked by type, and real previews of your pictures. Prefer a list? <kbd>Ctrl</kbd> <kbd>1</kbd> / <kbd>2</kbd> switches.</p></div>
+      <div class="panel"><h3>Find anything</h3><p><kbd>Ctrl</kbd> <kbd>F</kbd> finds in this folder, or in every folder below it. Tabs with <kbd>Ctrl</kbd> <kbd>T</kbd>, and drag and drop.</p></div>
+      <div class="panel"><h3>A Trash that forgives</h3><p>Deleted files wait in the Trash. Restore them, delete them permanently, or empty it all at once.</p></div>
     </div>
   </div>
 </section>
@@ -281,7 +309,7 @@ footer p{margin:0}
   </div>
 </section>
 
-<section class="band" id="light" style="background:var(--glass)">
+<section class="band" id="light">
   <div class="wrap">
     <h2>Light enough for an old PC.</h2>
     <p class="lead">Drawing the shell inside the compositor means one process instead of many. These are the goals Glyde is built against.</p>
@@ -290,7 +318,7 @@ footer p{margin:0}
       <div class="gauge"><div class="n">&lt;300<small>MB</small></div><div class="bar"><i style="width:45%"></i></div><p>The whole desktop with no apps open, before AXEL.</p></div>
       <div class="gauge"><div class="n">4<small>GB</small></div><div class="bar"><i style="width:100%"></i></div><p>The reference machine: a 10-year-old dual core with Intel HD graphics.</p></div>
     </div>
-    <p class="note">These are design targets, not final benchmarks. Without shader support, Glyde draws a still horizon instead of the road.</p>
+    <p class="note">These are design targets, not final benchmarks. On a PC without shader support, Glyde shows a still picture instead of the road.</p>
   </div>
 </section>
 
@@ -325,6 +353,7 @@ footer p{margin:0}
       <li class="done"><div><b>Dash and settings</b><span>Sound, network, notifications, wallpapers, accent colours.</span></div></li>
       <li class="done"><div><b>Living Road and AXEL</b><span>The live wallpaper, the start-up, AXEL in the drive line.</span></div></li>
       <li class="done"><div><b>Real-world desktop</b><span>Wi-Fi, Bluetooth, touch, a second screen, lock, updates, login and boot screens.</span></div></li>
+      <li class="done"><div><b>Glyde Files and a new road</b><span>Its own file manager; palms, a neon city, weather and a live dashboard on the road.</span></div></li>
       <li class="now"><div><b>Glyde Browser</b><span>Private by default, in Glyde's colours. Tabs are next.</span></div></li>
       <li class="now"><div><b>Installer</b><span>So anyone can install Glyde and use it for a day.</span></div></li>
       <li><div><b>Public release</b><span>Free and open, on GitHub.</span></div></li>
