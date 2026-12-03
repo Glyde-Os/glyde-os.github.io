@@ -60,26 +60,31 @@ nav .gh{color:var(--ink)!important;border:1px solid var(--line)}
 .btn.go{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 28px #ff2a1f55}
 .btn:hover{filter:brightness(1.12)}
 
-/* the dash, drawn as it is */
-.dash{position:relative;margin:0 auto;max-width:1240px;background:var(--glass);border:1px solid var(--line);border-radius:14px;
-  display:flex;align-items:center;gap:14px;padding:12px 14px;font-size:14px;overflow:hidden}
-.dash .light{position:absolute;left:0;right:0;top:0;height:2px;background:#1a0605;overflow:hidden}
-.dash .light::after{content:"";position:absolute;top:0;height:2px;width:18%;background:linear-gradient(90deg,#0000,var(--red),#0000);
-  box-shadow:0 0 12px var(--red);animation:sweep 3.6s ease-in-out infinite alternate}
-@keyframes sweep{from{left:-18%}to{left:100%}}
-.gears{display:flex;gap:4px}
-.gear{padding:6px 10px;border-radius:8px;color:var(--dim);white-space:nowrap}
-.gear b{font:700 12px var(--brand);color:var(--faint);margin-right:6px}
-.gear.on{color:var(--ink);background:var(--glass2);box-shadow:inset 0 -2px 0 var(--red)}
+/* the dash, drawn as it is: see-through, along the bottom edge */
+.dash{position:relative;display:flex;align-items:center;gap:18px;height:52px;padding:0 max(2vw,14px);font-size:14px;color:var(--dim);
+  background:linear-gradient(#06060700,#060607b3);white-space:nowrap}
+.gears{display:flex;align-items:center;gap:6px}
+.gear{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;color:var(--dim)}
+.gear b{font:500 11px var(--brand);color:var(--faint)}
+.gear img{width:20px;height:20px}
+.gear.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
 .gear.on b{color:var(--red)}
-.drive{flex:1;display:flex;align-items:center;gap:10px;height:36px;padding:0 16px;border-radius:18px;background:#09090b;
-  border:1px solid var(--line);color:var(--faint);white-space:nowrap;overflow:hidden}
+.gear.add{color:var(--faint);font-size:18px}
+.drive{flex:1 1 0;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:12px;height:36px;padding:0 6px 0 16px;border-radius:18px;
+  background:#0f0f12b3;color:var(--dim);overflow:hidden}
 .drive i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);flex:none}
-.drive span{overflow:hidden;text-overflow:ellipsis}
-.inst{display:flex;gap:14px;font:500 12px var(--brand);color:var(--dim);white-space:nowrap}
-.inst em{font-style:normal;color:var(--ink)}
+.drive span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.drive kbd{font:500 9px var(--ui);letter-spacing:.06em;color:var(--faint);background:#ffffff0a;border-radius:6px;padding:5px 7px}
+.meters{display:flex;gap:16px;align-items:center}
+.meter{display:grid;gap:4px;font:500 9px var(--brand);color:var(--dim)}
+.meter s{display:flex;gap:2px;text-decoration:none}
+.meter s i{width:6px;height:7px;background:#2a1010}
+.meter s i.on{background:var(--red)}
+.clock{font:500 17px var(--brand);color:var(--ink)}
+.btns{display:flex;gap:18px;align-items:center;color:var(--ink)}
+.btns svg{display:block}
 .dashwrap{padding:0 max(5vw,18px)}
-.parts{max-width:1240px;margin:14px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:14px;color:var(--dim)}
+.parts{max-width:1240px;margin:18px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:14px;color:var(--dim)}
 .parts div{border-top:1px solid var(--line);padding-top:10px}
 .parts b{display:block;font:500 13px var(--brand);color:var(--ink);margin-bottom:2px}
 
@@ -155,10 +160,10 @@ footer p{margin:0}
 .shield-list li::before{content:"";width:8px;height:8px;border-radius:50%;margin:9px 0 0 4px;background:var(--red);box-shadow:0 0 8px var(--red)}
 
 @media(max-width:900px){.split{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.gauges{grid-template-columns:1fr}
-  .inst .x{display:none}}
-@media(max-width:600px){.trio{grid-template-columns:1fr}nav .links a:not(.gh){display:none}.gears .gear:nth-child(n+3){display:none}.inst{display:none}.dash{gap:8px}
+  .meters .x{display:none}.meters .meter:nth-child(-n+2){display:none}}
+@media(max-width:600px){.trio{grid-template-columns:1fr}nav .links a:not(.gh){display:none}.gears .gear:nth-child(n+2){display:none}.meters,.btns,.drive kbd{display:none}.dash{gap:8px}
   .hero h1{letter-spacing:.08em;padding-left:.08em}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dash .light::after{animation:none;left:41%}.shield video{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shield video{display:none}}
 </style>
 </head>
 <body>
@@ -189,20 +194,24 @@ footer p{margin:0}
       <a class="btn" href="#cockpit">See the cockpit</a>
     </div>
   </div>
-  <div class="dashwrap" aria-label="Glyde's dash, as drawn on screen">
-    <div class="dash">
-      <div class="light"></div>
-      <div class="gears"><span class="gear on"><b>1</b>Firefox</span><span class="gear"><b>2</b>Files</span><span class="gear"><b>3</b>Music</span><span class="gear">+</span></div>
-      <div class="drive"><i></i><span>Where to? Apps, files, 2*21, or ask AXEL…</span></div>
-      <div class="inst"><span class="x">VOL <em>62</em></span><span class="x">NET <em>↓4.1</em></span><span>CPU <em>7%</em></span><span>BAT <em>81</em></span><span><em>14:32</em></span></div>
+  <div class="dash" aria-label="Glyde's dash, drawn as it looks on screen">
+    <div class="gears"><span class="gear on"><b>1</b><img src="media/icons/files.svg" alt="">Files</span><span class="gear"><b>2</b><img src="media/icons/notes.svg" alt="">Notes</span><span class="gear"><b>3</b><img src="media/icons/music.svg" alt="">Music</span><span class="gear add">+</span></div>
+    <div class="drive"><i></i><span>Where to?</span><kbd>SUPER+SPACE</kbd></div>
+    <div class="meters"><div class="meter">CPU<s><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></s></div><div class="meter">RAM<s><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></s></div><span class="x"><div class="meter">NET<s><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></s></div></span><div class="meter">VOL<s><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></s></div><div class="meter">BAT<s><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></s></div></div>
+    <span class="clock">14:32</span>
+    <div class="btns" aria-hidden="true">
+      <svg width="20" height="18" viewBox="0 0 20 18"><path d="M3 1.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3v-3H3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="7.5" r="1.2" fill="currentColor"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor"/><circle cx="14" cy="7.5" r="1.2" fill="currentColor"/></svg>
+      <svg width="20" height="18" viewBox="0 0 20 18"><g stroke="currentColor" stroke-width="1.5"><path d="M1 3h18M1 9h18M1 15h18"/></g><g fill="currentColor"><rect x="12" y="1" width="3" height="4"/><rect x="5" y="7" width="3" height="4"/><rect x="10" y="13" width="3" height="4"/></g></svg>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="#ff2a1f" opacity=".35"><rect x="1" y="1" width="4" height="4"/><rect x="8" y="1" width="4" height="4"/><rect x="15" y="1" width="4" height="4"/><rect x="1" y="8" width="4" height="4"/><rect x="8" y="8" width="4" height="4" opacity="1"/><rect x="15" y="8" width="4" height="4"/><rect x="1" y="15" width="4" height="4"/><rect x="8" y="15" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/></svg>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4.5a7 7 0 1 0 8 0"/><path d="M10 1.5v8"/></svg>
     </div>
   </div>
   <div class="dashwrap">
     <div class="parts">
       <div><b>Gears</b>Your apps by name. Click one to shift.</div>
-      <div><b>The light</b>Sweeps when you shift, glows when listening.</div>
       <div><b>Drive line</b>One field for apps, math, files and AXEL.</div>
-      <div><b>Instruments</b>Sound, network, battery, time.</div>
+      <div><b>Instruments</b>Lit meters for CPU, memory, network, sound and battery, and the clock.</div>
+      <div><b>Buttons</b>Claude, settings, AXEL and power, at the far right.</div>
     </div>
   </div>
 </header>
@@ -244,21 +253,20 @@ footer p{margin:0}
   <div class="wrap">
     <div class="split">
       <figure>
-        <div class="shot"><img src="media/road-new-night.jpg" alt="The Living Road at night: palms, a neon city on the horizon, a car ahead with red tail lights, and Glyde's dashboard of live gauges and graphs" loading="lazy"></div>
-        <figcaption>The Living Road at night, drawn live by Glyde. The dashboard's gauges and graphs are your computer's real readings.</figcaption>
+        <div class="shot"><img src="media/road-new-night.jpg" alt="The Living Road at night: palms and street lamps along the road, a neon city on the horizon under a starry sky" loading="lazy"></div>
+        <figcaption>The Living Road at night, drawn live by Glyde.</figcaption>
       </figure>
       <div>
         <h2>The wallpaper is a road.</h2>
         <p class="lead">The Living Road is drawn by Glyde, live, and it reads your computer.</p>
-        <p style="color:var(--dim)">Palms pass by, a neon city waits on the horizon, wind turbines turn in the hills and a car drives ahead of you. Your speed is the CPU. The city glows brighter as a download runs, a new message overtakes you as a passing car, and music lights up the roadside.</p>
-        <p style="color:var(--dim)">The dashboard is one wide live display: a clock, CPU and battery rings, and graphs of your processor, network and memory, with what's playing.</p>
+        <p style="color:var(--dim)">Palms pass by, a neon city waits on the horizon, wind turbines turn in the hills and the road rolls on under a sky full of stars. Your speed is the CPU. The city glows brighter as a download runs, a new message overtakes you as a passing car, and music lights up the roadside.</p>
         <p style="color:var(--dim)">It only moves while you can see it, and stops when an app covers it. Glyde starts the engine at login and switches it off when you lock the screen. Every effect has an off switch.</p>
       </div>
     </div>
     <div class="trio">
       <figure><div class="shot"><img src="media/road-day.jpg" alt="The Living Road by day: blue sky, a bright sun, green fields" loading="lazy"></div><figcaption>The sky follows the hour: midday…</figcaption></figure>
       <figure><div class="shot"><img src="media/road-eve.jpg" alt="The Living Road at sunset, a pink and violet sky over the city" loading="lazy"></div><figcaption>…sunset…</figcaption></figure>
-      <figure><div class="shot"><img src="media/road-rain.jpg" alt="The Living Road in rain at night, with the wiper sweeping the windscreen" loading="lazy"></div><figcaption>…and the real weather outside. Name your town and rain, snow or fog comes along.</figcaption></figure>
+      <figure><div class="shot"><img src="media/road-rain.jpg" alt="The Living Road in rain at night, with the wiper sweeping the windscreen" loading="lazy"></div><figcaption>…and the real weather outside. Name your town, and its rain, snow or fog comes along.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -353,7 +361,7 @@ footer p{margin:0}
       <li class="done"><div><b>Dash and settings</b><span>Sound, network, notifications, wallpapers, accent colours.</span></div></li>
       <li class="done"><div><b>Living Road and AXEL</b><span>The live wallpaper, the start-up, AXEL in the drive line.</span></div></li>
       <li class="done"><div><b>Real-world desktop</b><span>Wi-Fi, Bluetooth, touch, a second screen, lock, updates, login and boot screens.</span></div></li>
-      <li class="done"><div><b>Glyde Files and a new road</b><span>Its own file manager; palms, a neon city, weather and a live dashboard on the road.</span></div></li>
+      <li class="done"><div><b>Glyde Files and a new road</b><span>Its own file manager; palms, a neon city and real weather on the road.</span></div></li>
       <li class="now"><div><b>Glyde Browser</b><span>Private by default, in Glyde's colours. Tabs are next.</span></div></li>
       <li class="now"><div><b>Installer</b><span>So anyone can install Glyde and use it for a day.</span></div></li>
       <li><div><b>Public release</b><span>Free and open, on GitHub.</span></div></li>
