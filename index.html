@@ -134,6 +134,24 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,18px);color:var(--f
 footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 footer p{margin:0}
 
+/* Glyde Browser: a window drawn in the OS's style */
+.bwin{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0b0d;box-shadow:0 30px 80px #000a}
+.bbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--glass);border-bottom:1px solid var(--line)}
+.bbar .nav{display:flex;gap:6px;flex:none}
+.bbar .nav i{width:28px;height:28px;border-radius:50%;background:var(--glass2);display:grid;place-items:center;font-style:normal;color:var(--dim);font-size:13px}
+.addr{flex:1;display:flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:16px;background:#09090b;border:1px solid #5a1410;
+  box-shadow:0 0 14px #ff2a1f22;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.addr svg{flex:none}
+.addr span{overflow:hidden;text-overflow:ellipsis}
+.addr small{color:var(--faint);font-size:14px}
+.bload{height:2px;background:linear-gradient(90deg,var(--red) 62%,#0000 62%);box-shadow:0 0 8px var(--red)}
+.bpage{position:relative;aspect-ratio:16/9;background:url(media/road-night.jpg) center/cover}
+.bpage::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#060607d0)}
+.bpage b{position:absolute;left:0;right:0;bottom:16%;z-index:1;text-align:center;font:700 clamp(22px,4vw,40px) var(--brand);letter-spacing:.14em;padding-left:.14em}
+.shield-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.shield-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;color:var(--dim);font-size:16px}
+.shield-list li::before{content:"";width:8px;height:8px;border-radius:50%;margin:9px 0 0 4px;background:var(--red);box-shadow:0 0 8px var(--red)}
+
 @media(max-width:900px){.split{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.gauges{grid-template-columns:1fr}
   .inst .x{display:none}}
 @media(max-width:600px){nav .links a:not(.gh){display:none}.gears .gear:nth-child(n+3){display:none}.inst{display:none}.dash{gap:8px}
@@ -149,6 +167,7 @@ footer p{margin:0}
     <a href="#cockpit">Cockpit</a>
     <a href="#axel">AXEL</a>
     <a href="#road">Living Road</a>
+    <a href="#browser">Browser</a>
     <a href="#light">Light</a>
     <a href="#status">Status</a>
     <a class="gh" href="https://github.com/Glyde-Os">GitHub</a>
@@ -233,6 +252,35 @@ footer p{margin:0}
   </div>
 </section>
 
+<section class="band" id="browser">
+  <div class="wrap split">
+    <div>
+      <h2>Glyde Browser: the web, private by default.</h2>
+      <p class="lead">Glyde is getting its own web browser, dressed like the rest of the cockpit: dark glass, your accent colour, and an address bar shaped like the drive line.</p>
+      <p style="color:var(--dim)">It's built on WebKit, the engine behind Safari, and it puts your safety first:</p>
+      <ul class="shield-list">
+        <li>Every page runs locked in its own sandbox.</li>
+        <li>Addresses you type go over https, and a broken certificate is a full stop, with no way to click past it.</li>
+        <li>Third-party cookies are off and trackers are held back.</li>
+        <li>A site has to ask before it uses your camera, your location or notifications.</li>
+        <li>Searches go to DuckDuckGo.</li>
+      </ul>
+      <p class="note">In the works: the first version browses, finds, zooms and downloads. Tabs come next.</p>
+    </div>
+    <figure>
+      <div class="bwin" aria-label="Glyde Browser, drawn in Glyde's style, showing this website">
+        <div class="bbar">
+          <div class="nav"><i>‹</i><i>›</i><i>↻</i></div>
+          <div class="addr"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="2" fill="#ff2a1f"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#ff2a1f" stroke-width="1.6"/></svg><span>glyde-os.github.io</span></div>
+        </div>
+        <div class="bload"></div>
+        <div class="bpage"><b>GLYDE</b></div>
+      </div>
+      <figcaption>A drawing of Glyde Browser's look, not a screenshot.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="band" id="light" style="background:var(--glass)">
   <div class="wrap">
     <h2>Light enough for an old PC.</h2>
@@ -277,6 +325,7 @@ footer p{margin:0}
       <li class="done"><div><b>Dash and settings</b><span>Sound, network, notifications, wallpapers, accent colours.</span></div></li>
       <li class="done"><div><b>Living Road and AXEL</b><span>The live wallpaper, the start-up, AXEL in the drive line.</span></div></li>
       <li class="done"><div><b>Real-world desktop</b><span>Wi-Fi, Bluetooth, touch, a second screen, lock, updates, login and boot screens.</span></div></li>
+      <li class="now"><div><b>Glyde Browser</b><span>Private by default, in Glyde's colours. Tabs are next.</span></div></li>
       <li class="now"><div><b>Installer</b><span>So anyone can install Glyde and use it for a day.</span></div></li>
       <li><div><b>Public release</b><span>Free and open, on GitHub.</span></div></li>
     </ol>
