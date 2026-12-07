@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glyde OS</title>
-<meta name="description" content="Glyde OS is a light Linux desktop built like a car's cockpit: its own compositor, one dash, and AXEL, a co-driver who lives in it.">
+<meta name="description" content="Glyde OS is a light Linux desktop built like a car's cockpit at night: its own Wayland compositor, one dash, its own apps. Free and open, based on Arch Linux.">
 <meta property="og:title" content="Glyde OS — drive your desktop">
-<meta property="og:description" content="A light Linux desktop built like a cockpit, with its own compositor and the AI co-driver AXEL.">
+<meta property="og:description" content="A light Linux desktop built like a car's cockpit at night, with its own Wayland compositor and its own apps.">
 <meta property="og:image" content="media/road-new-night.jpg">
 <meta name="theme-color" content="#060607">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -173,10 +173,10 @@ footer p{margin:0}
   <div class="links">
     <a href="#tour">Tour</a>
     <a href="#cockpit">Cockpit</a>
-    <a href="#axel">AXEL</a>
     <a href="#road">Living Road</a>
     <a href="#files">Files</a>
     <a href="#browser">Browser</a>
+    <a href="#axel">AXEL</a>
     <a href="#light">Light</a>
     <a href="#download">Download</a>
     <a class="gh" href="https://github.com/Glyde-Os">GitHub</a>
@@ -210,7 +210,7 @@ footer p{margin:0}
   <div class="dashwrap">
     <div class="parts">
       <div><b>Gears</b>Your apps by name. Click one to shift.</div>
-      <div><b>Drive line</b>One field for apps, math, files and AXEL.</div>
+      <div><b>Drive line</b>One field for apps, files and quick math.</div>
       <div><b>Instruments</b>Lit meters for CPU, memory, network, sound and battery, and the clock.</div>
       <div><b>Buttons</b>Claude, settings, AXEL and power, at the far right.</div>
     </div>
@@ -220,10 +220,10 @@ footer p{margin:0}
 <section class="band" id="tour">
   <div class="wrap">
     <h2>Take the tour.</h2>
-    <p class="lead">Ninety seconds with AXEL as your guide: the road, the drive line, the seats, AXEL himself, Settings, the Store and the browser.</p>
+    <p class="lead">Ninety seconds through Glyde: the road, the drive line, the seats, Settings, the Store and the browser.</p>
     <figure style="margin-top:32px">
       <div class="shot"><video src="media/tour.mp4" poster="media/tour-poster.jpg" controls preload="none" playsinline style="display:block;width:100%;height:100%;object-fit:cover">A guided tour of Glyde OS.</video></div>
-      <figcaption>Recorded in Glyde itself, at 1920×1080. AXEL's voice runs on the computer.</figcaption>
+      <figcaption>Recorded in Glyde itself, at 1920×1080. The narrator is AXEL, Glyde's optional assistant, with a voice that runs on the computer.</figcaption>
     </figure>
   </div>
 </section>
@@ -235,28 +235,10 @@ footer p{margin:0}
     <div class="panels">
       <div class="panel"><h3>The windshield</h3><p>Each app edge to edge, with soft corners. No title bars and nothing to drag around.</p></div>
       <div class="panel"><h3>Gears by name</h3><p>Open apps sit on the dash as <em>1 Firefox, 2 Files, 3 Music</em>. The lit gear wears a red line.</p></div>
-      <div class="panel"><h3>The drive line</h3><p>Press <kbd>Super</kbd> <kbd>Space</kbd> and type: an app, a file, <em>2*21</em>, or a question for AXEL. Messages arrive in the same line in amber, then fade away.</p></div>
+      <div class="panel"><h3>The drive line</h3><p>Press <kbd>Super</kbd> <kbd>Space</kbd> and type: an app, a file, or <em>2*21</em>. Messages arrive in the same line in amber, then fade away.</p></div>
       <div class="panel"><h3>Mirrors on demand</h3><p>Hover a gear to see it live above the dash. Hold <kbd>Super</kbd> and an arrow key, and every app becomes a large live card.</p></div>
       <div class="panel"><h3>Passenger seat</h3><p><kbd>Super</kbd> <kbd>P</kbd> seats the next app beside you. Two apps side by side, and the keyboard follows your click.</p></div>
       <div class="panel"><h3>Everything a desktop needs</h3><p>Wi-Fi, Bluetooth, sound, a second screen, a touchscreen, notifications, screen lock and updates, all from the dash.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band axel" id="axel">
-  <div class="wrap split">
-    <div>
-      <h2>Meet AXEL, your co-driver.</h2>
-      <p class="lead">AXEL is part of the desktop from day one, not an app you have to find. Ask in the drive line and the answer comes back in the same place, with no window popping up.</p>
-      <p style="color:var(--dim)">AXEL runs as a separate process, so you can switch it off on a slow machine. Its mind is Claude Code, so you sign in with your own Claude plan. Speech and listening (Piper and whisper.cpp) run on your own computer.</p>
-    </div>
-    <div class="talk" aria-label="An example of the drive line">
-      <div class="me">ask axel: what's using all my memory?</div>
-      <div class="ax"><b>AXEL</b>Firefox, at 1.4 GB across 9 tabs. Everything else is under 200 MB.</div>
-      <div class="me">2*21</div>
-      <div class="ax"><b>DRIVE LINE</b>42</div>
-      <div class="msg ax"><b>MESSAGE</b>Download finished: holiday-photos.zip</div>
-      <p class="note" style="margin:0">An example of how it reads, not a recorded session.</p>
     </div>
   </div>
 </section>
@@ -304,7 +286,7 @@ footer p{margin:0}
   <div class="wrap split">
     <div>
       <h2>Glyde Browser: the web, private by default.</h2>
-      <p class="lead">Glyde is getting its own web browser, dressed like the rest of the cockpit: dark glass, your accent colour, and an address bar shaped like the drive line.</p>
+      <p class="lead">Glyde has its own web browser, dressed like the rest of the cockpit: dark glass, your accent colour, and an address bar shaped like the drive line.</p>
       <p style="color:var(--dim)">It's built on WebKit, the engine behind Safari, and it puts your safety first:</p>
       <ul class="shield-list">
         <li>Every page runs locked in its own sandbox.</li>
@@ -326,6 +308,24 @@ footer p{margin:0}
       </div>
       <figcaption>A drawing of Glyde Browser's look, not a screenshot.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="band axel" id="axel">
+  <div class="wrap split">
+    <div>
+      <h2>AXEL, if you want him.</h2>
+      <p class="lead">Glyde works fully without any AI. If you'd like an assistant, AXEL lives in the drive line: ask, and the answer comes back in the same place. He can also open apps, set timers and change settings for you.</p>
+      <p style="color:var(--dim)">He does nothing until you choose an AI in Settings: your own Claude, Gemini or ChatGPT account, or a free model that runs on your PC through Ollama. Nothing leaves your computer unless you pick an online one. His voice (Kokoro) and hearing (whisper.cpp) always run locally, and "No AI" switches him off for good.</p>
+    </div>
+    <div class="talk" aria-label="An example of the drive line">
+      <div class="me">ask axel: what's using all my memory?</div>
+      <div class="ax"><b>AXEL</b>Firefox, at 1.4 GB across 9 tabs. Everything else is under 200 MB.</div>
+      <div class="me">2*21</div>
+      <div class="ax"><b>DRIVE LINE</b>42</div>
+      <div class="msg ax"><b>MESSAGE</b>Download finished: holiday-photos.zip</div>
+      <p class="note" style="margin:0">An example of how it reads, not a recorded session.</p>
+    </div>
   </div>
 </section>
 
@@ -372,7 +372,7 @@ footer p{margin:0}
     </div>
     <div class="panels" style="grid-template-columns:1fr">
       <div class="panel"><h3>What it needs</h3><p>A 64-bit PC with 4 GB of memory and about 20 GB of disk. Intel or AMD graphics; NVIDIA GTX 16xx, RTX and newer get NVIDIA's driver. The internet while installing.</p></div>
-      <div class="panel"><h3>AXEL's mind</h3><p>AXEL thinks with the AI you choose: your own Claude, Gemini or ChatGPT account, or a free model that runs on your PC. Glyde works fully without any of them. His voice is free and runs on your computer.</p></div>
+      <div class="panel"><h3>An AI, if you want one</h3><p>Glyde works fully without any AI. The optional assistant, AXEL, can use your own Claude, Gemini or ChatGPT account, or a free model that runs on your PC.</p></div>
       <div class="panel"><h3>Updates</h3><p>Glyde updates itself with the rest of the system, from Settings &gt; Update. Glyde OS is based on Arch Linux.</p></div>
     </div>
   </div>
