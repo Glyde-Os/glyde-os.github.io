@@ -142,6 +142,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-con
 footer p{margin:0}
 
 /* Glyde Browser: a window drawn in the OS's style */
+.blogo{display:block;width:clamp(120px,14vw,200px);height:auto;margin:0 0 18px;filter:drop-shadow(0 0 30px #22d3ee44)}
 .bwin{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a1420;box-shadow:0 30px 80px #000a}
 .bbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--glass);border-bottom:1px solid var(--line)}
 .bbar .nav{display:flex;gap:6px;flex:none}
@@ -192,7 +193,7 @@ footer p{margin:0}
     <img class="mark" src="media/glyde-logo.png" alt="Glyde OS logo: a blue G in a ring">
     <h1>GLYDE OS</h1>
     <p class="tag">The night drive desktop</p>
-    <p class="news"><b>New: Glyde 0.1.21</b> · a new logo, also in the terminal · get it in Settings &gt; Update · <a href="https://github.com/Glyde-Os/glyde-os/blob/main/CHANGELOG.md">What changed</a></p>
+    <p class="news"><b>New: Glyde 0.1.22</b> · every app's own icon in the drive line, and a new logo · get it in Settings &gt; Update · <a href="https://github.com/Glyde-Os/glyde-os/blob/main/CHANGELOG.md">What changed</a></p>
     <div class="cta">
       <a class="btn go" href="#download">Download</a>
       <a class="btn" href="#tour">Watch the tour</a>
@@ -289,6 +290,7 @@ footer p{margin:0}
 <section class="band" id="browser">
   <div class="wrap split">
     <div>
+      <img class="blogo" src="media/glyde-browser-logo.png" alt="Glyde Browser logo: the blue G in a ring, with the words Glyde Browser" width="200" height="287">
       <h2>Glyde Browser: the web, private by default.</h2>
       <p class="lead">Glyde has its own web browser, dressed like the rest of the cockpit: dark glass, your accent colour, and an address bar shaped like the drive line.</p>
       <p style="color:var(--dim)">It's built on WebKit, the engine behind Safari, and it puts your safety first:</p>
