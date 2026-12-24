@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glyde OS</title>
 <meta name="description" content="Glyde OS is a light Linux desktop built like a car's cockpit at night: its own Wayland compositor, one dash, its own apps. Free and open, based on Arch Linux.">
-<meta property="og:title" content="Glyde OS — drive your desktop">
+<meta property="og:title" content="Glyde OS — the night drive desktop">
 <meta property="og:description" content="A light Linux desktop built like a car's cockpit at night, with its own Wayland compositor and its own apps.">
 <meta property="og:image" content="media/glyde-banner.jpg">
-<meta name="theme-color" content="#060607">
+<meta name="theme-color" content="#060d17">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="artifact-thumbnail" href="media/road-night.jpg">
@@ -20,8 +20,8 @@
    LAYOUT: full-bleed windshield, dash band, then features as instrument panels; one palette in both themes (a night subject). */
 @font-face{font-family:Orbitron;src:url(fonts/orbitron-medium.ttf) format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:Orbitron;src:url(fonts/orbitron-bold.ttf) format("truetype");font-weight:700;font-display:swap}
-:root{color-scheme:dark;--bg:#060607;--glass:#0f0f12;--glass2:#15151a;--line:#23232a;--red:#ff2a1f;--red-dim:#3a0a08;--amber:#ffa01a;
-  --ink:#e8e4e0;--dim:#a39b94;--faint:#5a544e;--ui:"Inter","Noto Sans","Segoe UI",system-ui,sans-serif;--brand:Orbitron,var(--ui)}
+:root{color-scheme:dark;--bg:#060d17;--glass:#0b1624;--glass2:#102033;--line:#1c3148;--red:#22d3ee;--red-dim:#0b3a48;--amber:#ffa01a;
+  --ink:#e8f4fa;--dim:#9db2c3;--faint:#55697c;--ui:"Inter","Noto Sans","Segoe UI",system-ui,sans-serif;--brand:Orbitron,var(--ui)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--ui);overflow-x:clip}
@@ -37,7 +37,7 @@ p{margin:0 0 1em;max-width:62ch}
 
 /* top: the rear-view strip */
 nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);
-  background:linear-gradient(#060607e6,#06060700);backdrop-filter:blur(6px)}
+  background:linear-gradient(#060d17e6,#060d1700);backdrop-filter:blur(6px)}
 nav .home{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px var(--brand);letter-spacing:.08em}
 nav .home img{width:30px;height:30px}
 nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
@@ -49,22 +49,22 @@ nav .gh{color:var(--ink)!important;border:1px solid var(--line)}
 .shield{position:relative;min-height:min(100svh,980px);display:grid;align-content:end;overflow:hidden;isolation:isolate}
 .shield video,.shield .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .shield::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(ellipse at 50% 42%,#0000 30%,#060607b0 85%),linear-gradient(#0000 55%,#060607 100%)}
+  background:radial-gradient(ellipse at 50% 42%,#0000 30%,#060d17b0 85%),linear-gradient(#0000 55%,#060d17 100%)}
 .hero{padding:0 max(5vw,18px) clamp(24px,5vh,56px);text-align:center}
 .hero .mark{width:clamp(88px,11vw,132px);filter:drop-shadow(0 0 40px #22d3ee55)}
-.hero h1{font-size:clamp(46px,9vw,112px);letter-spacing:.14em;margin:14px 0 6px;padding-left:.14em}
-.hero .news{display:inline-block;max-width:none;margin:0 auto 22px;padding:7px 16px;border:1px solid #ff2a1f66;border-radius:999px;background:#0008;font-size:14px;color:var(--dim)}
+.hero h1{font-size:clamp(46px,9vw,112px);letter-spacing:.1em;margin:14px 0 6px;padding-left:.1em;color:#f2fbff;text-shadow:0 0 18px #22d3ee99,0 0 60px #22d3ee55}
+.hero .news{display:inline-block;max-width:none;margin:0 auto 22px;padding:7px 16px;border:1px solid #22d3ee66;border-radius:999px;background:#0008;font-size:14px;color:var(--dim)}
 .hero .news b{color:#fff}.hero .news a{color:inherit}
-.hero .tag{font:500 clamp(15px,2vw,20px) var(--brand);color:var(--dim);letter-spacing:.08em;margin:0 auto 26px;max-width:none}
+.hero .tag{font:700 clamp(15px,2vw,22px) var(--brand);color:#5fe3f5;text-shadow:0 0 14px #22d3ee66;text-transform:uppercase;letter-spacing:.08em;margin:0 auto 26px;max-width:none}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:24px;text-decoration:none;font-weight:600;
   border:1px solid var(--line);background:#0f0f12cc;backdrop-filter:blur(8px)}
-.btn.go{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 28px #ff2a1f55}
+.btn.go{background:var(--red);border-color:var(--red);color:#04121a;box-shadow:0 0 28px #22d3ee55}
 .btn:hover{filter:brightness(1.12)}
 
 /* the dash, drawn as it is: see-through, along the bottom edge */
 .dash{position:relative;display:flex;align-items:center;gap:18px;height:52px;padding:0 max(2vw,14px);font-size:14px;color:var(--dim);
-  background:linear-gradient(#06060700,#060607b3);white-space:nowrap}
+  background:linear-gradient(#060d1700,#060d17b3);white-space:nowrap}
 .gears{display:flex;align-items:center;gap:6px}
 .gear{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;color:var(--dim)}
 .gear b{font:500 11px var(--brand);color:var(--faint)}
@@ -80,7 +80,7 @@ nav .gh{color:var(--ink)!important;border:1px solid var(--line)}
 .meters{display:flex;gap:16px;align-items:center}
 .meter{display:grid;gap:4px;font:500 9px var(--brand);color:var(--dim)}
 .meter s{display:flex;gap:2px;text-decoration:none}
-.meter s i{width:6px;height:7px;background:#2a1010}
+.meter s i{width:6px;height:7px;background:#0f2a33}
 .meter s i.on{background:var(--red)}
 .clock{font:500 17px var(--brand);color:var(--ink)}
 .btns{display:flex;gap:18px;align-items:center;color:var(--ink)}
@@ -98,16 +98,16 @@ nav .gh{color:var(--ink)!important;border:1px solid var(--line)}
 .panel p{color:var(--dim);margin:0;font-size:16px}
 .panel kbd,.keys kbd{font:500 12px var(--brand);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:var(--glass2);color:var(--ink);white-space:nowrap}
 figure{margin:0}
-.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000a;aspect-ratio:16/9;background:#0b0b0d}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000a;aspect-ratio:16/9;background:#0a1420}
 .shot img{display:block;width:100%;height:100%;object-fit:cover}
 figcaption{font-size:14px;color:var(--faint);margin-top:10px}
 
 /* AXEL */
-.axel{background:radial-gradient(ellipse at 20% 50%,#ff2a1f14,#0000 60%)}
+.axel{background:radial-gradient(ellipse at 20% 50%,#22d3ee14,#0000 60%)}
 .talk{display:grid;gap:10px;font-size:15px}
 .talk .me,.talk .ax{padding:12px 16px;border-radius:14px;max-width:88%}
 .talk .me{justify-self:end;background:var(--glass2);border:1px solid var(--line)}
-.talk .ax{background:#140707;border:1px solid var(--red-dim)}
+.talk .ax{background:#071820;border:1px solid var(--red-dim)}
 .talk .ax b{font:700 11px var(--brand);color:var(--red);display:block;margin-bottom:2px;letter-spacing:.1em}
 .talk .msg{background:#1a1003;border:1px solid #4a2d05;color:#ffcf86}
 .talk .msg b{color:var(--amber)}
@@ -117,7 +117,7 @@ figcaption{font-size:14px;color:var(--faint);margin-top:10px}
 .gauge{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:22px}
 .gauge .n{font:700 clamp(30px,4vw,44px) var(--brand);color:var(--ink);white-space:nowrap}
 .gauge .n small{font-size:.45em;color:var(--dim);margin-left:4px}
-.gauge .bar{height:4px;border-radius:2px;background:#1e1e24;margin:14px 0 10px;overflow:hidden}
+.gauge .bar{height:4px;border-radius:2px;background:#16263a;margin:14px 0 10px;overflow:hidden}
 .gauge .bar i{display:block;height:100%;background:var(--red);box-shadow:0 0 10px var(--red)}
 .gauge p{color:var(--dim);font-size:15px;margin:0}
 .note{font-size:14px;color:var(--faint);margin-top:14px}
@@ -142,18 +142,18 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-con
 footer p{margin:0}
 
 /* Glyde Browser: a window drawn in the OS's style */
-.bwin{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0b0d;box-shadow:0 30px 80px #000a}
+.bwin{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a1420;box-shadow:0 30px 80px #000a}
 .bbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--glass);border-bottom:1px solid var(--line)}
 .bbar .nav{display:flex;gap:6px;flex:none}
 .bbar .nav i{width:28px;height:28px;border-radius:50%;background:var(--glass2);display:grid;place-items:center;font-style:normal;color:var(--dim);font-size:13px}
-.addr{flex:1;display:flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:16px;background:#09090b;border:1px solid #5a1410;
-  box-shadow:0 0 14px #ff2a1f22;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.addr{flex:1;display:flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:16px;background:#08111c;border:1px solid #0e4a5a;
+  box-shadow:0 0 14px #22d3ee22;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden}
 .addr svg{flex:none}
 .addr span{overflow:hidden;text-overflow:ellipsis}
 .addr small{color:var(--faint);font-size:14px}
 .bload{height:2px;background:linear-gradient(90deg,var(--red) 62%,#0000 62%);box-shadow:0 0 8px var(--red)}
 .bpage{position:relative;aspect-ratio:16/9;background:url(media/road-night.jpg) center/cover}
-.bpage::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#060607d0)}
+.bpage::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#060d17d0)}
 .bpage b{position:absolute;left:0;right:0;bottom:16%;z-index:1;text-align:center;font:700 clamp(22px,4vw,40px) var(--brand);letter-spacing:.14em;padding-left:.14em}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 .trio .shot{box-shadow:0 14px 40px #0008}
@@ -171,7 +171,7 @@ footer p{margin:0}
 <body>
 
 <nav aria-label="Main">
-  <a class="home" href="#top"><img src="favicon.png" alt="">GLYDE</a>
+  <a class="home" href="#top"><img src="favicon.png" alt="">GLYDE OS</a>
   <div class="links">
     <a href="#tour">Tour</a>
     <a href="#cockpit">Cockpit</a>
@@ -190,8 +190,8 @@ footer p{margin:0}
   <video src="media/road.mp4" poster="media/road-night.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="hero">
     <img class="mark" src="media/glyde-logo.png" alt="Glyde OS logo: a blue G in a ring">
-    <h1>GLYDE</h1>
-    <p class="tag">Drive your desktop.</p>
+    <h1>GLYDE OS</h1>
+    <p class="tag">The night drive desktop</p>
     <p class="news"><b>New: Glyde 0.1.20</b> · put any open app on the side you want · get it in Settings &gt; Update · <a href="https://github.com/Glyde-Os/glyde-os/blob/main/CHANGELOG.md">What changed</a></p>
     <div class="cta">
       <a class="btn go" href="#download">Download</a>
@@ -207,7 +207,7 @@ footer p{margin:0}
     <div class="btns" aria-hidden="true">
       <svg width="20" height="18" viewBox="0 0 20 18"><path d="M3 1.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3v-3H3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="7.5" r="1.2" fill="currentColor"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor"/><circle cx="14" cy="7.5" r="1.2" fill="currentColor"/></svg>
       <svg width="20" height="18" viewBox="0 0 20 18"><g stroke="currentColor" stroke-width="1.5"><path d="M1 3h18M1 9h18M1 15h18"/></g><g fill="currentColor"><rect x="12" y="1" width="3" height="4"/><rect x="5" y="7" width="3" height="4"/><rect x="10" y="13" width="3" height="4"/></g></svg>
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="#ff2a1f" opacity=".35"><rect x="1" y="1" width="4" height="4"/><rect x="8" y="1" width="4" height="4"/><rect x="15" y="1" width="4" height="4"/><rect x="1" y="8" width="4" height="4"/><rect x="8" y="8" width="4" height="4" opacity="1"/><rect x="15" y="8" width="4" height="4"/><rect x="1" y="15" width="4" height="4"/><rect x="8" y="15" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/></svg>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="#22d3ee" opacity=".35"><rect x="1" y="1" width="4" height="4"/><rect x="8" y="1" width="4" height="4"/><rect x="15" y="1" width="4" height="4"/><rect x="1" y="8" width="4" height="4"/><rect x="8" y="8" width="4" height="4" opacity="1"/><rect x="15" y="8" width="4" height="4"/><rect x="1" y="15" width="4" height="4"/><rect x="8" y="15" width="4" height="4"/><rect x="15" y="15" width="4" height="4"/></svg>
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4.5a7 7 0 1 0 8 0"/><path d="M10 1.5v8"/></svg>
     </div>
   </div>
@@ -307,7 +307,7 @@ footer p{margin:0}
       <div class="bwin" aria-label="Glyde Browser, drawn in Glyde's style, showing this website">
         <div class="bbar">
           <div class="nav"><i>‹</i><i>›</i><i>↻</i></div>
-          <div class="addr"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="2" fill="#ff2a1f"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#ff2a1f" stroke-width="1.6"/></svg><span>glyde-os.github.io</span></div>
+          <div class="addr"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="2" fill="#22d3ee"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#22d3ee" stroke-width="1.6"/></svg><span>glyde-os.github.io</span></div>
         </div>
         <div class="bload"></div>
         <div class="bpage"><b>GLYDE</b></div>
