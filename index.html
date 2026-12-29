@@ -7,7 +7,10 @@
 <meta name="description" content="Glyde OS is a light Linux desktop built like a car's cockpit at night: its own Wayland compositor, one dash, its own apps. Free and open, based on Arch Linux.">
 <meta property="og:title" content="Glyde OS — the night drive desktop">
 <meta property="og:description" content="A light Linux desktop built like a car's cockpit at night, with its own Wayland compositor and its own apps.">
-<meta property="og:image" content="media/glyde-banner.jpg">
+<meta property="og:image" content="https://glyde-os.github.io/media/glyde-banner.jpg">
+<meta property="og:url" content="https://glyde-os.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060d17">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
@@ -239,7 +242,7 @@ footer p{margin:0}
     <p class="lead">Glyde runs on its own compositor, Glyde Desktop, written in Rust on Smithay. There's no top bar, no tray and no pile of overlapping windows. The app you're driving fills the windshield, and everything else speaks through one dash.</p>
     <div class="panels">
       <div class="panel"><h3>The windshield</h3><p>Each app edge to edge, with soft corners. No title bars and nothing to drag around.</p></div>
-      <div class="panel"><h3>Gears by name</h3><p>Open apps sit on the dash as <em>1 Firefox, 2 Files, 3 Music</em>. The lit gear wears a red line.</p></div>
+      <div class="panel"><h3>Gears by name</h3><p>Open apps sit on the dash as <em>1 Browser, 2 Files, 3 Music</em>. The lit gear wears a line in your accent colour.</p></div>
       <div class="panel"><h3>The drive line</h3><p>Press <kbd>Super</kbd> <kbd>Space</kbd> and type: an app, a file, or <em>2*21</em>. Messages arrive in the same line in amber, then fade away.</p></div>
       <div class="panel"><h3>Mirrors on demand</h3><p>Hover a gear to see it live above the dash. Hold <kbd>Super</kbd> and an arrow key, and every app becomes a large live card.</p></div>
       <div class="panel"><h3>Passenger seat</h3><p><kbd>Super</kbd> <kbd>P</kbd> seats the next app beside you. Two apps side by side, and the keyboard follows your click.</p></div>
@@ -327,7 +330,7 @@ footer p{margin:0}
     </div>
     <div class="talk" aria-label="An example of the drive line">
       <div class="me">ask axel: what's using all my memory?</div>
-      <div class="ax"><b>AXEL</b>Firefox, at 1.4 GB across 9 tabs. Everything else is under 200 MB.</div>
+      <div class="ax"><b>AXEL</b>Glyde Browser, at 1.4 GB across 9 tabs. Everything else is under 200 MB.</div>
       <div class="me">2*21</div>
       <div class="ax"><b>DRIVE LINE</b>42</div>
       <div class="msg ax"><b>MESSAGE</b>Download finished: holiday-photos.zip</div>
@@ -343,7 +346,7 @@ footer p{margin:0}
     <div class="gauges">
       <div class="gauge"><div class="n">~100<small>MB</small></div><div class="bar"><i style="width:30%"></i></div><p>Compositor and dash: 63 MB just after login, up to about 100 MB in use. About 0% CPU when nothing moves.</p></div>
       <div class="gauge"><div class="n">620<small>MB</small></div><div class="bar"><i style="width:55%"></i></div><p>All memory in use with no apps open, before AXEL. Measured on a clean install of Glyde 0.1.16 in a virtual PC.</p></div>
-      <div class="gauge"><div class="n">4<small>GB</small></div><div class="bar"><i style="width:100%"></i></div><p>Enough: Firefox with five tabs open still left over 1 GB free, and nothing slowed down.</p></div>
+      <div class="gauge"><div class="n">4<small>GB</small></div><div class="bar"><i style="width:100%"></i></div><p>Enough: a browser with five tabs open still left over 1 GB free, and nothing slowed down.</p></div>
     </div>
     <p class="note">Measured 6 December 2026 with Glyde 0.1; the 620 MB on 20 December. The road stops when the screen is locked. On a PC without shader support, Glyde shows a still picture instead of the road.</p>
   </div>
@@ -376,7 +379,7 @@ footer p{margin:0}
         <a class="btn go" href="https://github.com/Glyde-Os/glyde-os/releases/tag/v0.1.14">Download the ISO (1.8 GB)</a>
         <a class="btn" href="https://github.com/Glyde-Os/glyde-os">Source on GitHub</a>
       </div>
-      <p class="note">The SHA256 checksum is beside the ISO on the release page. Write the stick with Fedora Media Writer, Ventoy or <code>dd</code>. The ISO is from 18 December and has Glyde 0.1.14, live and installed. <b>After installing, update once by hand:</b> open a terminal (Super+Enter) and type <code>sudo pacman -Syu</code>, then restart. The update button in 0.1.14 and 0.1.15 doesn't work; after this one update it does, in Settings &gt; Update. Glyde is early software: back up what matters first, and tell us what you find in <a href="https://github.com/Glyde-Os/glyde-os/issues">Issues</a>.</p>
+      <p class="note">The SHA256 checksum is beside the ISO on the release page. Write the stick with Fedora Media Writer, Ventoy or <code>dd</code>. <b>One step after installing:</b> this ISO is from 18 December (Glyde 0.1.14). To get everything since, open a terminal (Super+Enter), type <code>sudo pacman -Syu</code> and restart. After that, updates come from Settings &gt; Update. A new ISO with all of it comes in January. Glyde is early software: back up what matters first, and tell us what you find in <a href="https://github.com/Glyde-Os/glyde-os/issues">Issues</a>.</p>
     </div>
     <div class="panels" style="grid-template-columns:1fr">
       <div class="panel"><h3>What it needs</h3><p>A 64-bit PC with 4 GB of memory and about 20 GB of disk. Intel or AMD graphics; NVIDIA GTX 16xx, RTX and newer get NVIDIA's driver. Sharp on 2K and 4K screens too (Settings &gt; Display &gt; Size). The internet while installing.</p></div>
@@ -391,7 +394,7 @@ footer p{margin:0}
   <div class="wrap split" style="align-items:start">
     <div>
       <h2>Where Glyde is on the road.</h2>
-      <p class="lead">Glyde OS 0.1.23 is out: early, built on Arch Linux, and used every day on its maker's own laptops. Twenty-three updates so far: sharp 2K and 4K screens, Glyde's own look in every window, passwords in the browser, a faster start after you log in, USB sticks in Glyde Files, the weather on the dash with a safer browser, an Add-ons store, docks that work, USB drives on every Glyde, a faster browser, fixes for opening documents and screenshots, a line you can drag between two apps, Properties in Glyde Files, a smoother first start for new users, Glyde's own apps opening faster, a repaired update button, smoother wallpapers, a browser that shows pages much sooner, power modes from the battery, choosing the side for an app, a new logo, app icons on the drive line, and Glyde Browser as Glyde's own build of Firefox. <a href="https://github.com/Glyde-Os/glyde-os/blob/main/CHANGELOG.md">Every change, update by update</a>.</p>
+      <p class="lead">Glyde OS 0.1.23 is out: early, built on Arch Linux, and used every day on its maker's own laptops. Twenty-three updates so far, the main ones below. <a href="https://github.com/Glyde-Os/glyde-os/blob/main/CHANGELOG.md">Every change, update by update</a>.</p>
       <div class="cta" style="justify-content:flex-start;margin-top:24px">
         <a class="btn go" href="https://github.com/Glyde-Os">Follow on GitHub</a>
       </div>
@@ -423,8 +426,8 @@ footer p{margin:0}
       <li class="done"><div><b>The update button, repaired</b><span>Glyde 0.1.16: “Update now” in Settings works again. If you have 0.1.14 or 0.1.15, type <code>sudo pacman -Syu</code> in a terminal once to get it.</span></div></li>
       <li class="done"><div><b>Smoother wallpapers, easier shortcuts</b><span>Glyde 0.1.17: the wallpaper changes without a black moment, and small pictures are sharp at every size. Type <code>bind t notes</code>, and Super+T opens Notes.</span></div></li>
       <li class="done"><div><b>A much faster browser</b><span>Glyde 0.1.18: Glyde Browser shows pages two to four times sooner, with ads and cookie banners still hidden.</span></div></li>
-      <li class="done"><div><b>Choose the side</b><span>Glyde 0.1.20: with two apps side by side, click a side (or press Super + O), then choose an app: it comes to that side.</span></div></li>
       <li class="done"><div><b>Power modes</b><span>Glyde 0.1.19: click the battery on the dash and choose power saver, balanced or performance. Without a battery, type “power mode”.</span></div></li>
+      <li class="done"><div><b>Choose the side</b><span>Glyde 0.1.20: with two apps side by side, click a side (or press Super + O), then choose an app: it comes to that side.</span></div></li>
       <li class="done"><div><b>A new logo, icons on the drive line</b><span>Glyde 0.1.21 and 0.1.22: the blue G in a ring, and each app's own icon on the drive line.</span></div></li>
       <li class="done"><div><b>Glyde's own Firefox</b><span>Glyde 0.1.23: Glyde Browser is now Glyde's own build of Firefox: faster, works on every site, uBlock Origin built in, in Glyde's colours.</span></div></li>
       <li class="done"><div><b>The passenger seat, easy to find</b><span>Glyde Browser update: two pages side by side from the browser's menu or its own button in the top bar.</span></div></li>
